@@ -52,7 +52,7 @@ export class Processor<S = any> {
   protected stateGetter: StateGetter<S>;
   private timer?: ReturnType<typeof setTimeout>;
 
-  constructor(stateGetter: StateGetter, stateSetter: StateSetter) {
+  constructor(stateGetter: StateGetter<S>, stateSetter: StateSetter<S>) {
     this.listenersById = new Map();
     this.msgQueue = [];
     this.stateGetter = stateGetter;
@@ -104,7 +104,7 @@ export class Processor<S = any> {
     }
   }
 
-  public registerListener(cmd: Command, listener: Listener) {
+  public registerListener(cmd: Command, listener: Listener<S>) {
     this.listenersById.set(cmd.id, listener);
 
     let that = this;
