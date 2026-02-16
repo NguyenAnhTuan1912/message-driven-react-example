@@ -28,9 +28,12 @@ export default function EditUserFeature() {
       user.updatedAt = new Date().toISOString();
       state.users = updateAt(state.users, idx, user);
 
+      const newUsers = [...state.users];
+
       return {
         ...state,
-        users: [...state.users],
+        users: newUsers,
+        _users: newUsers,
       };
     });
   }, []);

@@ -29,9 +29,12 @@ export default function DeleteUserFeature() {
 
         state.users = deleteAt(state.users, idx);
 
+        const newUsers = [...state.users];
+
         return {
           ...state,
-          users: [...state.users],
+          users: newUsers,
+          _users: newUsers,
         };
       },
     );

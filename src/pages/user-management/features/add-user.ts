@@ -23,9 +23,12 @@ export default function AddUserFeature() {
       user.createdAt = new Date().toISOString();
       state.users.unshift(user);
 
+      const newUsers = [...state.users];
+
       return {
         ...state,
-        users: [...state.users],
+        users: newUsers,
+        _users: newUsers,
       };
     });
   }, []);

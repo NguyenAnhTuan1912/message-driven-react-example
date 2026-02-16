@@ -20,9 +20,12 @@ export default function LoadUsersFeature() {
         state.users = users;
       }
 
+      const newUsers = [...state.users];
+
       return {
         ...state,
-        users: [...state.users],
+        users: newUsers,
+        _users: newUsers,
       };
     });
   }, [users, users?.length]);

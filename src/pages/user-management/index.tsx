@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ListFilter } from "lucide-react";
 
 // Import consts
 import { TYPOGRAPHY } from "@/consts/typography";
@@ -12,12 +13,14 @@ import CreateUserDialog, {
   openCreateUserDialog,
 } from "./components/create-user-dialog";
 import EditUserDialog from "./components/edit-user-dialog";
+import FilterDropdown from "./components/filter-dropdown";
 
 // Import features
 import LoadUsersFeature, { LOAD_USERS_COMMAND } from "./features/load-users";
 import EditUserFeature from "./features/edit-user";
 import AddUserFeature, { ADD_USER_COMMAND } from "./features/add-user";
 import DeleteUserFeature from "./features/delete-user";
+import FilterUsersFeature from "./features/filter-users";
 
 // Import modules
 import { userProcessor, useUserModuleState } from "@/modules/user";
@@ -26,9 +29,13 @@ export default function UserManagementPage() {
   const { users } = useUserModuleState();
 
   useEffect(() => {
-    setTimeout(() => {
+    const timeout = setTimeout(() => {
       userProcessor.sendMessage(LOAD_USERS_COMMAND);
     }, 0);
+
+    return () => {
+      clearTimeout(timeout);
+    };
   }, []);
 
   return (
@@ -41,25 +48,37 @@ export default function UserManagementPage() {
         <EditUserFeature />
         <AddUserFeature />
         <DeleteUserFeature />
+        <FilterUsersFeature />
       </>
       <div className="flex flex-col gap-3">
         <div className="flex justify-between items-center gap-2">
           <h2 className={TYPOGRAPHY.H2}>User Management</h2>
-          <Button
-            onClick={() => {
-              openCreateUserDialog().then((result: any) => {
-                if (result === null) return;
+          <div className="flex items-center gap-2">
+            <FilterDropdown
+              triggerButton={
+                <Button variant="outline">
+                  Filter
+                  <ListFilter />
+                </Button>
+              }
+            />
 
-                if (result) {
-                  const user = result.value;
-                  userProcessor.sendMessage(ADD_USER_COMMAND, user);
-                  return;
-                }
-              });
-            }}
-          >
-            Add user
-          </Button>
+            <Button
+              onClick={() => {
+                openCreateUserDialog().then((result: any) => {
+                  if (result === null) return;
+
+                  if (result) {
+                    const user = result.value;
+                    userProcessor.sendMessage(ADD_USER_COMMAND, user);
+                    return;
+                  }
+                });
+              }}
+            >
+              Add user
+            </Button>
+          </div>
         </div>
         <UserManagementTable columns={columns} data={users} />
       </div>
