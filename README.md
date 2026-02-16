@@ -24,4 +24,4 @@ Mình sẽ nói rõ hơn từng chi tiết trong bài blog của mình.
 
 ## Demo
 
-Bạn có thể xem demo ở kênh youtube của mình.
+Bạn có thể xem demo ở kênh youtube của mình tại đây: https://youtu.be/CgRLPvqnBX8
