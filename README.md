@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# Message Driven React Example
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
 
-Currently, two official plugins are available:
+Đây là một ứng dụng đơn giản để ví dụ về message-driven trong react. Với những ai quen với Redux thì Message (bao gồm Command và Payload) của mình nó giống với Action + Payload, nhưng cách subscribe "Action" của mình thì lại linh hoạt hơn Redux, mình thích thì có thể bỏ đi bất kì "Action" nào mà không cần phải sửa code trong Reducer.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Ý tưởng của mã nguồn trong app mẫu này thì mình lấy từ:
+- Kỹ thuật Event Emitter Pattern (hay trong hệ thống thì người ta gọi là Event-Driven Achitecture).
+- Phương pháp subcribe listener của Lexical (một thư viên Rich Text Editor của Meta).
 
-## React Compiler
+## How does it work?
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+Trong core có một thành phần gọi là processor, nó sẽ có 2 thuộc tính là Message Queue và Listeners (được map bởi ID của Command). Khi một message được gửi tới thì nó sẽ xử lý như sau:
 
-## Expanding the ESLint configuration
+1. Lấy message ra khỏi queue.
+2. Lấy command trong message được gửi tới.
+3. Lấy listener tương ứng với command id.
+4. Gọi state getter (được external state store subscribe vào trong processor), truyền vào cho listener.
+5. Listener trả về state mới.
+6. Gọi state setter để gán lại state mới cho external state store.
+7. Quay lại bước 1.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Mình sẽ nói rõ hơn từng chi tiết trong bài blog của mình.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Demo
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Bạn có thể xem demo ở kênh youtube của mình.
