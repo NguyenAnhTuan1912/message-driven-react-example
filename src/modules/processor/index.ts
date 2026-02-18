@@ -97,7 +97,6 @@ export class Processor<S = any> {
         if (msg.command.onError) {
           msg.command.onError(error.message);
         }
-        continue;
       }
 
       msg = this.msgQueue.shift();
